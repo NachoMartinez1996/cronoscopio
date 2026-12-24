@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {parseDate,bounds,cut,elapsed,overlaps,validate,demo,mergeData} from '../core.js';
+test('fechas y calendario sin año cero',()=>{assert.throws(()=>parseDate('0'));assert.throws(()=>parseDate('1900-02-29'));assert.equal(parseDate('2000-02-29').d,29);assert.equal(elapsed('-1','1').years,1);assert.equal(elapsed('1889-12-24','1889-12-25').days,1)});
+test('precisión y cortes',()=>{assert.equal(bounds('1900')[1]-bounds('1900')[0]+1,365);assert.throws(()=>cut('1901','1900'));assert.equal(demo().events.filter(e=>overlaps(e,...cut('1889'))).length,5)});
+test('validación y combinación',()=>{const a=demo();assert.equal(validate(a),a);assert.equal(mergeData(a,a).events.length,5);const b=structuredClone(a);b.events[0].title='Cambio';assert.equal(mergeData(a,b).events.length,6);b.events[1].line='missing';assert.throws(()=>validate(b));});
