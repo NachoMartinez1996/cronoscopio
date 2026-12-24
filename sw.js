@@ -1,7 +1,7 @@
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const PREFIX = 'cronoscopio:' + self.registration.scope + ':';
 const CACHE = PREFIX + VERSION;
-const RELEASE_NOTES = {"type":"PWA_RELEASE_NOTES","version":"1.0.0","notes":"Primera versión: cronologías comparadas, cortes temporales, registros, vínculos, calculadora, exportación e instalación offline.","history":[["1.0.0","Primera versión: cronologías comparadas, cortes temporales, registros, vínculos, calculadora, exportación e instalación offline."]]};
+const RELEASE_NOTES = {"type":"PWA_RELEASE_NOTES","version":"1.1.0","notes":"Catálogo inicial de 64 registros históricos con fuentes, siete cronologías, accesos por épocas, fichas plegables, paginación y ajustes de diseño responsive. Conserva el archivo personal.","history":[["1.0.0","Primera versión: cronologías comparadas, cortes temporales, registros, vínculos, calculadora, exportación e instalación offline."],["1.1.0","Catálogo inicial de 64 registros históricos con fuentes, siete cronologías, accesos por épocas, fichas plegables, paginación y ajustes de diseño responsive. Conserva el archivo personal."]]};
 const ASSETS = ["./components/offline-readiness.js",'./components/latest.js','./index.html','./style.css','./manifest.json','./app.js','./core.js','./components/theme.js','./components/dialogs.js','./components/install.js','./components/share.js','./components/update.js','./components/contact.js','./icons/icon-192.png','./icons/icon-512.png','./share-qr.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'}))))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
